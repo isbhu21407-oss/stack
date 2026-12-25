@@ -1,0 +1,61 @@
+#include <stdio.h> 
+#define MAX 5 
+int stack[MAX], top = -1;
+void push(int value) {
+    if (top == MAX - 1) {  
+        printf("Stack Overflow\n");  
+        return;   
+    }    
+    stack[++top] = value; 
+    printf("%d pushed\n", value);
+} 
+void pop(void)
+{   
+    if (top == -1)
+    {       
+        printf("Stack Underflow\n");  
+        return;   
+    }  
+    printf("Popped element: %d\n", stack[top--]); 
+}
+void peek(void)
+{  
+    if (top == -1)
+        printf("Stack is empty\n");  
+else
+        printf("Top element: %d\n", stack[top]); 
+} 
+void display(void)
+{
+    int i;
+    
+    if (top == -1)
+    {
+        printf("Stack is empty\n");
+        return;   
+    }
+    printf("Stack (top to bottom): ");    
+    for (i = top; i >= 0; i--)
+        printf("%d ", stack[i]); 
+    printf("\n");
+}
+int main(void)
+{
+    push(10); 
+    push(20);
+    push(30);   
+    display();
+    peek(); 
+    pop();    
+    display();
+    return 0;
+}
+
+OUTPUT:
+10 pushed
+20 pushed
+30 pushed
+Stack (top to bottom): 30 20 10 
+Top element: 30
+Popped element: 30
+Stack (top to bottom): 20 10 
